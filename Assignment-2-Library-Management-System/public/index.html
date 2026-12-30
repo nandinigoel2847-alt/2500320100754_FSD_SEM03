@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Express.js + Vanilla JS CRUD</p>
+        <h1>Library Management System</h1>
+        <p class="subtitle">Browse, add, edit, and remove book records directly from the web interface.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Total Books</span>
+          <strong id="totalBooks">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Available</span>
+          <strong id="availableBooks">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Checked Out</span>
+          <strong id="checkedOutBooks">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="card form-card">
+        <div class="card-header">
+          <h2 id="formTitle">Add New Book</h2>
+          <button type="button" id="cancelEditBtn" class="btn btn-ghost hidden">Cancel Edit</button>
+        </div>
+
+        <form id="bookForm">
+          <input type="hidden" id="bookId" />
+
+          <div class="field">
+            <label for="title">Book Title *</label>
+            <input type="text" id="title" placeholder="e.g., Clean Code" required />
+          </div>
+
+          <div class="field">
+            <label for="author">Author *</label>
+            <input type="text" id="author" placeholder="e.g., Robert C. Martin" required />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="isbn">ISBN</label>
+              <input type="text" id="isbn" placeholder="978-0132350884" />
+            </div>
+            <div class="field">
+              <label for="year">Year</label>
+              <input type="number" id="year" min="1000" max="2100" placeholder="2024" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="category">Category</label>
+              <input type="text" id="category" placeholder="Software Engineering" />
+            </div>
+            <div class="field">
+              <label for="status">Status</label>
+              <select id="status">
+                <option value="Available">Available</option>
+                <option value="Checked Out">Checked Out</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn btn-primary full-width">Add Book (POST)</button>
+        </form>
+      </section>
+
+      <section class="card catalog-card">
+        <div class="card-header catalog-header">
+          <h2>Book Catalog</h2>
+          <div class="toolbar">
+            <input type="search" id="searchInput" placeholder="Search title, author, category..." />
+            <select id="statusFilter">
+              <option value="All">All Status</option>
+              <option value="Available">Available</option>
+              <option value="Checked Out">Checked Out</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title &amp; ISBN</th>
+                <th>Author</th>
+                <th>Category</th>
+                <th>Year</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="booksTableBody">
+              <tr>
+                <td colspan="7" class="empty-state">Loading books...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
