@@ -1,0 +1,11 @@
+{
+    "name": "mongodb-setup",
+    "version": "1.0.0",
+    "main": "app.js",
+    "scripts": {
+        "start": "node app.js"
+    },
+    "dependencies": {
+        "mongodb": "^6.12.0"
+    }
+}
