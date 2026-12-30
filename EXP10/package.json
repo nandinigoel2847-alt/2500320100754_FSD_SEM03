@@ -1,0 +1,13 @@
+{
+    "name": "student-management",
+    "version": "1.0.0",
+    "description": "Student Management API using Express and MongoDB",
+    "main": "app.js",
+    "scripts": {
+        "start": "node app.js"
+    },
+    "dependencies": {
+        "express": "^4.21.2",
+        "mongoose": "^8.9.5"
+    }
+}
